@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env(
     DEBUG=(bool, False)
 )
-env.read_env((BASE_DIR, '.env'))
+env.read_env(BASE_DIR / 'mon_projet' / '.env')
 environment = os.environ.get('DJANGO_ENV', 'development')
 GDAL_LIBRARY_PATH = r'C:/License 3/License 3/Django/Cours django/OSGeo4W/bin/gdal309.dll'  # Remplacez par le chemin correct vers la bibliothèque GDAL sur votre système
 GEOS_LIBRARY_PATH = r'C:/License 3/License 3/Django/Cours django/OSGeo4W/bin/geos_c.dll'  # Remplacez par le chemin correct vers la bibliothèque GEOS sur votre système
@@ -94,8 +94,12 @@ WSGI_APPLICATION = 'mon_projet.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': env('DB_NAME', default=os.path.join(BASE_DIR, 'db.sqlite3')),
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': env('DB_NAME'),
+        'USER': env('DB_USER'),
+        'PASSWORD': env('DB_PASSWORD'),
+        'HOST': env('DB_HOST'),
+        'PORT': env('DB_PORT'),
     }
 }
 
@@ -140,16 +144,6 @@ STATIC_URL = '/static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgis',
-        'NAME': env('DB_NAME'),
-        'USER': env('DB_USER'),
-        'PASSWORD': env('DB_PASSWORD'),
-        'HOST': env('DB_HOST'),
-        'PORT': env('DB_PORT'),
-    },
-}
 STATICFILES_DIRS = (
     os.path.join(BASE_DIR, 'mon_apllication', 'static'),  # Chemin vers le dossier static de votre application
 )

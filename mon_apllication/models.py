@@ -14,7 +14,7 @@ class Etablissement(models.Model):
     categorie=models.ForeignKey(Categorie,on_delete=models.PROTECT)
     
     geom=models.PointField(srid=4326,null=True,blank=True)
-    commune=models.ForeignKey('Commune',on_delete=models.PROTECT,related_name='etablissement')
+    commune=models.ForeignKey('Commune',on_delete=models.PROTECT,related_name='etablissement',null=True,blank=True)
 class commune(models.Model):
     nom=models.CharField(max_length=100,unique=True)
     poly=models.PolygonField(srid=4326,null=True,blank=True)
