@@ -15,6 +15,9 @@ class Etablissement(models.Model):
     
     geom=models.PointField(srid=4326,null=True,blank=True)
     commune=models.ForeignKey('Commune',on_delete=models.PROTECT,related_name='etablissement',null=True,blank=True)
+    def __str__(self):
+            return self.nom
+
 class commune(models.Model):
     nom=models.CharField(max_length=100,unique=True)
     poly=models.PolygonField(srid=4326,null=True,blank=True)
@@ -22,7 +25,7 @@ class commune(models.Model):
         ordering=["nom"]
 
     def __str__(self):
-            return f'{self.nom}--{self.nom}"--{self.categorie}'
+        return self.nom
       
     
 
