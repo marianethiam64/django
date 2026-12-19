@@ -7,6 +7,9 @@ from mon_apllication.forms import EtablissementForm, EtablissementModelForm
 def home(request):
     return render(request, 'home.html')
 
+def carte(request):
+    return render(request, 'carte.html')
+
 def etablissement_list(request):
     etablissements = Etablissement.objects.all()
     return render(request, 'etablissement_list.html', {'etablissements':etablissements})

@@ -147,3 +147,87 @@
             }
         }
     
+/* ============================= */
+/* CADRE DE LA CARTE INTERACTIVE */
+/* ============================= */
+.carte-cadre {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.carte-cadre-entete {
+    padding: 18px 25px;
+    border-bottom: 3px solid #087F8C;
+    background: #FFFFFF;
+}
+
+.carte-cadre-entete h1 {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+    font-size: 22px;
+    color: #123B52;
+}
+
+.carte-cadre-entete p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #5B6B7A;
+}
+
+#carte {
+    width: 100%;
+    height: 600px;
+    background: #EAF0F5;
+}
+
+@media (max-width: 600px) {
+    .carte-cadre {
+        margin: 20px 15px;
+    }
+
+    #carte {
+        height: 420px;
+    }
+}
+
+/* ============================= */
+/* BANDEAU (FOND) DE LA CARTE    */
+/* ============================= */
+.carte-bandeau {
+    background:
+        linear-gradient(rgba(18, 59, 82, 0.78), rgba(18, 59, 82, 0.78)),
+        url('../images/thies.png') center / cover no-repeat;
+    color: #FFFFFF;
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.carte-bandeau h1 {
+    margin: 0 0 10px;
+    padding: 0;
+    border-bottom: none;
+    font-size: 30px;
+    color: #FFFFFF;
+}
+
+.carte-bandeau p {
+    margin: 0;
+    font-size: 15px;
+    color: #DCEEF0;
+}
+
+@media (max-width: 600px) {
+    .carte-bandeau {
+        padding: 40px 15px;
+    }
+
+    .carte-bandeau h1 {
+        font-size: 23px;
+    }
+}

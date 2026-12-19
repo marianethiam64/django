@@ -18,7 +18,7 @@ class Etablissement(models.Model):
     def __str__(self):
             return self.nom
 
-class commune(models.Model):
+class Commune(models.Model):
     nom=models.CharField(max_length=100,unique=True)
     poly=models.PolygonField(srid=4326,null=True,blank=True)
     class Meta:
