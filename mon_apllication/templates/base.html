@@ -7,10 +7,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% bootstrap_css %}
-    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}?v=5"><link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}?v=4">
     <title>{% block title %}App sante thies{% endblock %}</title>
+    {% block head %}{% endblock %}
 </head>
 <body>
+    <nav class="navbar">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/logo.png' %}" alt="logo du SIG sante thies" class="logo">
+        </a>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'carte' %}">Carte</a></li>
+        </ul>
+    </nav>
+
     {% if messages %}
         <div class="container mt-3 mb-0">
             {% for message in messages %}
@@ -26,5 +37,6 @@
     {% endblock %}
 
     {% bootstrap_javascript %}
+    
 </body>
 </html>

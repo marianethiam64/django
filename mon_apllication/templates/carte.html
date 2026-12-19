@@ -1,6 +1,13 @@
 {% extends 'base.html' %}
+{% load leaflet_tags %}
+{% load static %}
 
 {% block title %}Carte{% endblock %}
+
+{% block head %}
+    {% leaflet_css %}
+    {% leaflet_js %}
+{% endblock %}
 
 {% block content %}
 <section class="carte-bandeau">
@@ -9,6 +16,14 @@
 </section>
 
 <div class="carte-cadre">
-    <div id="carte"></div>
+    {% leaflet_map "carte" %}
 </div>
+
+<script>
+    window.API_URLS = {
+        etablissements: "{% url 'etablissements_geojson' %}",
+        communes: "{% url 'communes_geojson' %}"
+    };
+</script>
+<script src="{% static 'js/map.js' %}?v=6"></script>
 {% endblock %}

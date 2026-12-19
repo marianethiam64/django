@@ -151,8 +151,10 @@
 /* CADRE DE LA CARTE INTERACTIVE */
 /* ============================= */
 .carte-cadre {
+    width: calc(100% - 40px);
     max-width: 1100px;
-    margin: 40px auto;
+    margin: 30px auto;
+    padding: 10px;
     background: #FFFFFF;
     border: 1px solid #E5EAF0;
     border-radius: 14px;
@@ -180,19 +182,28 @@
     color: #5B6B7A;
 }
 
-#carte {
+#carte,
+#carte.leaflet-container-default,
+#carte.leaflet-container {
     width: 100%;
-    height: 600px;
+    height: 480px;
+    min-height: 0;
     background: #EAF0F5;
+    border-radius: 8px;
 }
 
 @media (max-width: 600px) {
     .carte-cadre {
+        width: auto;
         margin: 20px 15px;
+        padding: 8px;
     }
 
-    #carte {
-        height: 420px;
+    #carte,
+    #carte.leaflet-container-default,
+    #carte.leaflet-container {
+        height: 340px;
+        min-height: 0;
     }
 }
 
@@ -204,7 +215,7 @@
         linear-gradient(rgba(18, 59, 82, 0.78), rgba(18, 59, 82, 0.78)),
         url('../images/thies.png') center / cover no-repeat;
     color: #FFFFFF;
-    padding: 60px 25px;
+    padding: 42px 25px;
     text-align: center;
 }
 
@@ -230,4 +241,36 @@
     .carte-bandeau h1 {
         font-size: 23px;
     }
+}
+/* ----- Légendes repliables et défilantes ----- */
+.legende {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.legende-communes .entete {
+  font-weight: 700;
+  font-size: 14px;
+  color: #123B52;
+  cursor: pointer;
+  user-select: none;
+}
+
+.legende-communes .fleche {
+  display: inline-block;
+  width: 14px;
+}
+
+.legende-communes .contenu {
+  margin-top: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.legende-communes.replie .contenu {
+  display: none;
+}
+
+.legende-communes.replie {
+  padding: 8px 14px;
 }
